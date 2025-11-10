@@ -27,4 +27,4 @@ while True:
     time.sleep(1)
     pixels.fill(WHITE)
     pixels.show()
-    time.sleep(1)# Write your code here :-)
+    time.sleep(1)
