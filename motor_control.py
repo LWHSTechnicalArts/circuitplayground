@@ -45,21 +45,15 @@ while True:
 
     # Button A = Forward
     elif a_pressed:
-        motor_a.throttle = 0.8  # 80% speed forward
+        motor_a.throttle = 0.5 #forward
         led.value = True
         print("Forward")
 
 
     # Button B = Reverse
     elif b_pressed:
-        motor_a.throttle = -0.8  # 80% speed reverse
+        motor_a.throttle = -0.5  #reverse
         led.value = True
         print("Reverse")
 
-    # No buttons = Stop
-    else:
-        motor_a.throttle = 0
-        led.value = False
-
     time.sleep(0.1)  # Small delay to prevent too many readings
-# Write your code here :-)
