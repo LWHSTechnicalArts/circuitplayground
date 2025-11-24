@@ -24,21 +24,27 @@ button_a.pull = digitalio.Pull.DOWN
 button_b = digitalio.DigitalInOut(board.BUTTON_B)
 button_b.direction = digitalio.Direction.INPUT
 button_b.pull = digitalio.Pull.DOWN
+
 # Setup LED (using built-in red LED)
 led = digitalio.DigitalInOut(board.D13)
 led.direction = digitalio.Direction.OUTPUT
+
 # Setup motor driver pins (PWM for speed control)
 pwm_a1 = pwmio.PWMOut(board.A1, frequency=50)
 pwm_a2 = pwmio.PWMOut(board.A2, frequency=50)
+
 # Create motor object
 motor_a = motor.DCMotor(pwm_a1, pwm_a2)
+
 # Motor is off initially
 motor_a.throttle = 0
 led.value = False
+
 print("Motor Control Ready!")
 print("Button A = Forward")
 print("Button B = Reverse")
 print("Both buttons = Stop")
+
 while True:
     # Read button states
     a_pressed = button_a.value
@@ -74,4 +80,3 @@ while True:
         pixels.show()
 
     time.sleep(0.1)  # Small delay to prevent too many readings
-
