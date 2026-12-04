@@ -1,10 +1,8 @@
 import time
 import board
 import digitalio
-from analogio import AnalogOut
-import pwmio
-from adafruit_motor import motor
 import neopixel
+from adafruit_crickit import crickit
 
 pixels = neopixel.NeoPixel(board.NEOPIXEL, 10, brightness=0.1, auto_write=False)
 
@@ -29,12 +27,8 @@ button_b.pull = digitalio.Pull.DOWN
 led = digitalio.DigitalInOut(board.D13)
 led.direction = digitalio.Direction.OUTPUT
 
-# Setup motor driver pins (PWM for speed control)
-pwm_a1 = pwmio.PWMOut(board.A1, frequency=50)
-pwm_a2 = pwmio.PWMOut(board.A2, frequency=50)
-
-# Create motor object
-motor_a = motor.DCMotor(pwm_a1, pwm_a2)
+# Crickit Motor 1 terminals (the Crickit handles the motor driver for us)
+motor_a = crickit.dc_motor_1
 
 # Motor is off initially
 motor_a.throttle = 0
