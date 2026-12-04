@@ -1,9 +1,7 @@
 import time
 import board
 import digitalio
-from analogio import AnalogOut
-import pwmio
-from adafruit_motor import motor
+from adafruit_crickit import crickit
 
 # Setup buttons (built-in to Circuit Playground Express)
 button_a = digitalio.DigitalInOut(board.BUTTON_A)
@@ -17,12 +15,8 @@ button_b.pull = digitalio.Pull.DOWN
 led = digitalio.DigitalInOut(board.D13)
 led.direction = digitalio.Direction.OUTPUT
 
-# Setup motor driver pins (PWM for speed control)
-pwm_a1 = pwmio.PWMOut(board.A1, frequency=50)
-pwm_a2 = pwmio.PWMOut(board.A2, frequency=50)
-
-# Create motor object
-motor_a = motor.DCMotor(pwm_a1, pwm_a2)
+# Crickit Motor 1 terminals (the Crickit handles the motor driver for us)
+motor_a = crickit.dc_motor_1
 
 # Motor is off initially
 motor_a.throttle = 0
@@ -45,14 +39,13 @@ while True:
 
     # Button A = Forward
     elif a_pressed:
-        motor_a.throttle = 0.5 #forward
+        motor_a.throttle = 0.5  # forward
         led.value = True
         print("Forward")
 
-
     # Button B = Reverse
     elif b_pressed:
-        motor_a.throttle = -0.5  #reverse
+        motor_a.throttle = -0.5  # reverse
         led.value = True
         print("Reverse")
 
