@@ -26,10 +26,10 @@ audio = AudioOut(board.A0)
 SAMPLERATE = 8000
 
 # Define frequencies for each pad (musical notes)
-FREQ_1 = 262  # C4
-FREQ_2 = 294  # D4
-FREQ_3 = 330  # E4
-FREQ_4 = 349  # F4
+FREQ_1 = 523   # C5
+FREQ_2 = 659   # E5
+FREQ_3 = 784   # G5
+FREQ_4 = 1047  # C6
 
 # Function to generate a sine wave for a given frequency
 def generate_sine_wave(frequency):
@@ -80,4 +80,3 @@ while True:
             time.sleep(0.01)
         audio.stop()
 
-    time.sleep(0.01)
