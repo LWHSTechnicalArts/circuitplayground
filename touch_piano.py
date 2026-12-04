@@ -1,41 +1,35 @@
 # adapted from Adafruit
 # SPDX-License-Identifier: MIT
-# Circuit Playground Capacitive Touch with Tones
+# Crickit Capacitive Touch Piano with Tones
 
 import time
 import array
 import math
 import board
-import touchio
 import digitalio
 from audiocore import RawSample
 from audioio import AudioOut
+from adafruit_crickit import crickit
 
-# Setup touch sensors
-touch_A1 = touchio.TouchIn(board.A1)
-touch_A2 = touchio.TouchIn(board.A2)
-touch_A3 = touchio.TouchIn(board.A3)
-touch_A4 = touchio.TouchIn(board.A4)
-touch_A5 = touchio.TouchIn(board.A5)
-touch_A6 = touchio.TouchIn(board.A6)
-touch_TX = touchio.TouchIn(board.TX)
+# Setup touch sensors (the Crickit's 4 touch pads)
+touch_1 = crickit.touch_1
+touch_2 = crickit.touch_2
+touch_3 = crickit.touch_3
+touch_4 = crickit.touch_4
 
-# Enable the speaker
+# Enable the built-in speaker (sound also goes to the Crickit speaker through A0)
 speaker_enable = digitalio.DigitalInOut(board.SPEAKER_ENABLE)
 speaker_enable.direction = digitalio.Direction.OUTPUT
 speaker_enable.value = True
-audio = AudioOut(board.SPEAKER)
+audio = AudioOut(board.A0)
 
 SAMPLERATE = 8000
 
-# Define frequencies for each sensor (musical notes)
-FREQ_A1 = 262  # C4
-FREQ_A2 = 294  # D4
-FREQ_A3 = 330  # E4
-FREQ_A4 = 349  # F4
-FREQ_A5 = 392  # G4
-FREQ_A6 = 440  # A4
-FREQ_TX = 494  # B4
+# Define frequencies for each pad (musical notes)
+FREQ_1 = 262  # C4
+FREQ_2 = 294  # D4
+FREQ_3 = 330  # E4
+FREQ_4 = 349  # F4
 
 # Function to generate a sine wave for a given frequency
 def generate_sine_wave(frequency):
@@ -53,58 +47,37 @@ def generate_sine_wave(frequency):
     return RawSample(sine_wave)
 
 # Pre-generate all the sine waves
-wave_A1 = generate_sine_wave(FREQ_A1)
-wave_A2 = generate_sine_wave(FREQ_A2)
-wave_A3 = generate_sine_wave(FREQ_A3)
-wave_A4 = generate_sine_wave(FREQ_A4)
-wave_A5 = generate_sine_wave(FREQ_A5)
-wave_A6 = generate_sine_wave(FREQ_A6)
-wave_TX = generate_sine_wave(FREQ_TX)
+wave_1 = generate_sine_wave(FREQ_1)
+wave_2 = generate_sine_wave(FREQ_2)
+wave_3 = generate_sine_wave(FREQ_3)
+wave_4 = generate_sine_wave(FREQ_4)
 
 print("Touch sensor piano ready!")
 
 while True:
-    if touch_A1.value:
-        print("A1 touched!")
-        audio.play(wave_A1, loop=True)
-        while touch_A1.value:
+    if touch_1.value:
+        print("Touch 1 touched!")
+        audio.play(wave_1, loop=True)
+        while touch_1.value:
             time.sleep(0.01)
         audio.stop()
-    elif touch_A2.value:
-        print("A2 touched!")
-        audio.play(wave_A2, loop=True)
-        while touch_A2.value:
+    elif touch_2.value:
+        print("Touch 2 touched!")
+        audio.play(wave_2, loop=True)
+        while touch_2.value:
             time.sleep(0.01)
         audio.stop()
-    elif touch_A3.value:
-        print("A3 touched!")
-        audio.play(wave_A3, loop=True)
-        while touch_A3.value:
+    elif touch_3.value:
+        print("Touch 3 touched!")
+        audio.play(wave_3, loop=True)
+        while touch_3.value:
             time.sleep(0.01)
         audio.stop()
-    elif touch_A4.value:
-        print("A4 touched!")
-        audio.play(wave_A4, loop=True)
-        while touch_A4.value:
+    elif touch_4.value:
+        print("Touch 4 touched!")
+        audio.play(wave_4, loop=True)
+        while touch_4.value:
             time.sleep(0.01)
         audio.stop()
-    elif touch_A5.value:
-        print("A5 touched!")
-        audio.play(wave_A5, loop=True)
-        while touch_A5.value:
-            time.sleep(0.01)
-        audio.stop()
-    elif touch_A6.value:
-        print("A6 touched!")
-        audio.play(wave_A6, loop=True)
-        while touch_A6.value:
-            time.sleep(0.01)
-        audio.stop()
-    elif touch_TX.value:
-        print("TX touched!")
-        audio.play(wave_TX, loop=True)
-        while touch_TX.value:
-            time.sleep(0.01)
-        audio.stop()
-    
+
     time.sleep(0.01)
